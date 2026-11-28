@@ -5,7 +5,7 @@ import { meta, questionNumberLabel, questionsById, themes, ticketNumbers } from 
 import { achievements, mistakeIds, perfectThemeCount, perfectTicketCount } from '../lib/achievements';
 import { formatDateTime, formatDuration, formatPercent, plural } from '../lib/format';
 import { levelInfo } from '../lib/level';
-import { clearAllProgress, setSound, useProfile } from '../lib/store';
+import { clearAllProgress, useProfile } from '../lib/store';
 
 export default function StatsPage() {
   const profile = useProfile();
@@ -25,7 +25,6 @@ export default function StatsPage() {
   mistakeItems.sort((a, b) => b.entry.lastAt - a.entry.lastAt);
   const recentMistakes = mistakeItems.slice(0, 6);
 
-  const toggleSound = () => setSound(!profile.settings.sound);
   const reset = () => {
     const ok = window.confirm(
       'Удалить весь прогресс? Билеты, марафоны, экзамены, достижения и избранное будут сброшены.',
@@ -38,11 +37,6 @@ export default function StatsPage() {
       <PageHeader
         title="Прогресс"
         subtitle="Уровень, точность, билеты, темы, достижения и история заездов. Всё хранится в этом браузере."
-        actions={
-          <button type="button" className="btn btn--ghost" onClick={toggleSound}>
-            {profile.settings.sound ? '🔊 Звук включён' : '🔇 Звук выключен'}
-          </button>
-        }
       />
 
       <section className="grid grid--2">

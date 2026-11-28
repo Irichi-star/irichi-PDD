@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { questionsById } from '../data';
 import { formatDuration } from '../lib/format';
-import { playSound } from '../lib/sound';
-import { completeRun, getProfile, recordAnswer, saveRun, type RunResult } from '../lib/store';
+import { completeRun, recordAnswer, saveRun, type RunResult } from '../lib/store';
 import type { AnswerRecord, RunSession } from '../types';
 import ProgressBar from './ProgressBar';
 import QuestionCard from './QuestionCard';
@@ -69,7 +68,6 @@ export default function ExamRunner({ session: initialSession, onExit, onRestart,
     setSession(final);
     saveRun(final);
     setResult(completeRun(final));
-    playSound('finish', getProfile().settings.sound);
   };
 
   useEffect(() => {
@@ -90,7 +88,6 @@ export default function ExamRunner({ session: initialSession, onExit, onRestart,
     const stamp = Date.now();
     const correct = selected === question.correct;
     recordAnswer(question, correct, correct ? 1 : 0);
-    playSound(correct ? 'correct' : 'wrong', getProfile().settings.sound);
 
     const elapsed = session.elapsedMs + Math.max(0, stamp - session.lastTickAt);
     const next: RunSession = {

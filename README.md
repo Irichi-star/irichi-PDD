@@ -38,7 +38,7 @@ npm run scrape     # обновление базы вопросов (tools/scrap
 src/
   components/   Layout, QuizRunner, ExamRunner, QuestionCard, ProgressBar ...
   data/         сгенерированные questions.json, themes.json и индексы
-  lib/          store (localStorage), achievements, level, format, sound, runs
+  lib/          store (localStorage), achievements, level, format, runs
   pages/        Home, Tickets, Ticket, Themes, Theme, Marathon, Exam,
                 Mistakes, Favorites, Stats, NotFound
   styles.css    дизайн-система и разметка страниц

@@ -59,7 +59,6 @@ export type Profile = {
     bestAccuracy: number | null;
     lastFinishedAt: number | null;
   };
-  settings: { sound: boolean };
   createdAt: number;
   updatedAt: number;
 };
@@ -89,7 +88,6 @@ export function createProfile(): Profile {
       examPerfect: 0,
     },
     marathon: { bestTimeMs: null, bestAccuracy: null, lastFinishedAt: null },
-    settings: { sound: true },
     createdAt: now,
     updatedAt: now,
   };
@@ -115,11 +113,14 @@ function writeJson(key: string, value: unknown): void {
 
 function loadProfile(): Profile {
   const base = createProfile();
-  const stored = readJson<Partial<Profile> | null>(PROFILE_KEY, null);
+  const stored = readJson<(Partial<Profile> & { settings?: unknown }) | null>(PROFILE_KEY, null);
   if (!stored || stored.version !== base.version) return base;
+  // Звук из игры убран — вычищаем настройку из старых сохранений.
+  const { settings: _legacySettings, ...rest } = stored;
+  void _legacySettings;
   return {
     ...base,
-    ...stored,
+    ...rest,
     mistakes: stored.mistakes ?? {},
     favorites: stored.favorites ?? [],
     tickets: stored.tickets ?? {},
@@ -128,8 +129,7 @@ function loadProfile(): Profile {
     achievements: stored.achievements ?? [],
     sessions: stored.sessions ?? [],
     counters: { ...base.counters, ...(stored.counters ?? {}) },
-    marathon: { ...base.marathon, ...(stored.marathon ?? {}) },
-    settings: { ...base.settings, ...(stored.settings ?? {}) },
+    marathon: { ...base.marathon, ...(rest.marathon ?? {}) },
   };
 }
 
@@ -208,12 +208,6 @@ export function toggleFavorite(questionId: string): void {
     return evaluateAchievements(profile);
   });
   notifyUnlocked(unlocked);
-}
-
-export function setSound(enabled: boolean): void {
-  updateProfile((profile) => {
-    profile.settings.sound = enabled;
-  });
 }
 
 export function clearAllProgress(): void {

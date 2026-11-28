@@ -3,7 +3,6 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { onAchievementUnlocked, useProfile } from '../lib/store';
 import { levelInfo } from '../lib/level';
 import type { Achievement } from '../lib/achievements';
-import { playSound } from '../lib/sound';
 
 const NAV = [
   { to: '/', label: 'Главная', end: true },
@@ -20,7 +19,6 @@ type Toast = Achievement & { key: number };
 
 function AchievementToasts() {
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const profile = useProfile();
 
   useEffect(() => {
     let counter = 0;
@@ -28,12 +26,11 @@ function AchievementToasts() {
       counter += 1;
       const key = Date.now() + counter;
       setToasts((prev) => [...prev, { ...achievement, key }]);
-      playSound('achievement', profile.settings.sound);
       window.setTimeout(() => {
         setToasts((prev) => prev.filter((toast) => toast.key !== key));
       }, 4200);
     });
-  }, [profile.settings.sound]);
+  }, []);
 
   if (toasts.length === 0) return null;
 

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { questionsById } from '../data';
 import { formatDuration } from '../lib/format';
-import { playSound } from '../lib/sound';
-import { completeRun, getProfile, recordAnswer, saveRun, type RunResult } from '../lib/store';
+import { completeRun, recordAnswer, saveRun, type RunResult } from '../lib/store';
 import type { RunSession } from '../types';
 import ProgressBar from './ProgressBar';
 import QuestionCard from './QuestionCard';
@@ -79,7 +78,6 @@ export default function QuizRunner({
     setSelected(index);
     setRevealed(true);
     recordAnswer(question, correct, nextCombo);
-    playSound(correct ? 'correct' : 'wrong', getProfile().settings.sound);
 
     const stamp = Date.now();
     setSession((prev) => ({
@@ -113,7 +111,6 @@ export default function QuizRunner({
       setSession(finalSession);
       saveRun(finalSession);
       setResult(completeRun(finalSession));
-      playSound('finish', getProfile().settings.sound);
       return;
     }
     setSession((prev) => ({
