@@ -45,6 +45,8 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
   const deadlineRef = useRef(Date.now() + TOTAL_MS);
   const shownAtRef = useRef(Date.now());
   const finishedRef = useRef(false);
+  // Синхронный дубль фазы: страхует от повторного ответа при автоповторе клавиши.
+  const phaseRef = useRef<Phase>('ask');
   // Счёт для итогов держим в ref: таймер не должен зависеть от свежести замыкания.
   const totalsRef = useRef<BlitzTotals>({ score: 0, bestCombo: 0, answered: 0 });
 
@@ -66,6 +68,7 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
   const finish = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    phaseRef.current = 'over';
     const saved = saveBlitzRecord(totalsRef.current);
     setRecord(saved.record);
     setNewBest(saved.newBest);
@@ -89,7 +92,8 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
   }, [phase, finish]);
 
   const answer = (verdict: boolean) => {
-    if (phase !== 'ask' || finishedRef.current) return;
+    if (phaseRef.current !== 'ask' || finishedRef.current) return;
+    phaseRef.current = 'reveal';
     const { question, shown, truthy } = statement;
     const isRight = verdict === truthy;
     const spentMs = Math.max(0, Date.now() - shownAtRef.current);
@@ -120,11 +124,12 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
   };
 
   const advance = () => {
-    if (phase !== 'reveal' || finishedRef.current) return;
+    if (phaseRef.current !== 'reveal' || finishedRef.current) return;
     if (lives <= 0) {
       finish();
       return;
     }
+    phaseRef.current = 'ask';
     const stamp = Date.now();
     deadlineRef.current = stamp + remainingRef.current;
     shownAtRef.current = stamp;
@@ -138,7 +143,7 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
     const handler = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-      if (phase === 'ask') {
+      if (phaseRef.current === 'ask') {
         if (event.key === 'ArrowRight' || event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           answer(true);
@@ -148,7 +153,7 @@ export default function BlitzRunner({ onRestart, onExit }: Props) {
         }
         return;
       }
-      if (phase === 'reveal' && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight')) {
+      if (phaseRef.current === 'reveal' && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight')) {
         event.preventDefault();
         advance();
       }
