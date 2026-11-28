@@ -13,6 +13,7 @@ XP-уровни, достижения и подробная статистика
 - **Темы** — 26 тем (знаки, разметка, обгон, перекрёстки и т.д.), тренировка по слабым местам.
 - **Марафон 800** — все вопросы базы подряд, ошибки можно повторить отдельным кругом.
 - **Экзамен** — 20 случайных вопросов, 20 минут, максимум 2 ошибки.
+- **Блиц** — мини-игра «верю — не верю»: 45 секунд, три жизни, множитель за серию; ответы идут в общую статистику.
 - **Ошибки и избранное** — очередь на повторение и личная подборка сложных вопросов.
 - **Геймификация** — XP, уровни, серии дней, комбо, достижения, история заездов.
 
@@ -36,10 +37,10 @@ npm run scrape     # обновление базы вопросов (tools/scrap
 
 ```
 src/
-  components/   Layout, QuizRunner, ExamRunner, QuestionCard, ProgressBar ...
+  components/   Layout, QuizRunner, ExamRunner, BlitzRunner, QuestionCard ...
   data/         сгенерированные questions.json, themes.json и индексы
-  lib/          store (localStorage), achievements, level, format, runs
-  pages/        Home, Tickets, Ticket, Themes, Theme, Marathon, Exam,
+  lib/          store (localStorage), achievements, level, format, runs, blitz
+  pages/        Home, Tickets, Ticket, Themes, Theme, Marathon, Exam, Blitz,
                 Mistakes, Favorites, Stats, NotFound
   styles.css    дизайн-система и разметка страниц
 tools/          скрипт сбора вопросов

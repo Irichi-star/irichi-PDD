@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
 import { meta, ticketNumbers } from '../data';
 import { achievements, mistakeIds, perfectThemeCount, perfectTicketCount } from '../lib/achievements';
+import { loadBlitzRecord } from '../lib/blitz';
 import { formatDateTime, formatDuration } from '../lib/format';
 import { levelInfo } from '../lib/level';
 import { useProfile, useRuns } from '../lib/store';
@@ -20,6 +21,7 @@ export default function HomePage() {
   const activeMarathon = marathonRun && !marathonRun.finished ? marathonRun : null;
   const activeTicket = Object.values(runs).find((run) => run.kind === 'ticket' && !run.finished) ?? null;
   const lastSessions = profile.sessions.slice(0, 4);
+  const blitz = loadBlitzRecord();
 
   const modes = [
     {
@@ -49,6 +51,13 @@ export default function HomePage() {
       title: 'Экзамен',
       text: '20 случайных вопросов, 20 минут и максимум две ошибки.',
       meta: `${profile.counters.examsPassed} сдано`,
+    },
+    {
+      to: '/blitz',
+      icon: '⚡',
+      title: 'Блиц',
+      text: '45 секунд, 3 жизни: верный ответ или ловушка? Разминка на скорость с разбором.',
+      meta: blitz.bestScore > 0 ? `рекорд ${blitz.bestScore}` : 'новый режим',
     },
     {
       to: '/mistakes',

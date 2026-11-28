@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { imageUrl, questionNumberLabel } from '../data';
 import type { Question } from '../types';
 import { ANSWER_LETTERS } from './QuestionCard';
@@ -5,9 +6,13 @@ import { ANSWER_LETTERS } from './QuestionCard';
 type Props = {
   question: Question;
   chosen: number | null;
+  /** Подпись вместо «Без ответа» — для режимов, где ответ не выбирают (блиц). */
+  statusLabel?: string;
+  /** Дополнительная плашка под метаданными, например показанное утверждение. */
+  note?: ReactNode;
 };
 
-export default function QuestionReview({ question, chosen }: Props) {
+export default function QuestionReview({ question, chosen, statusLabel, note }: Props) {
   const image = imageUrl(question);
   const skipped = chosen === null || chosen < 0;
 
@@ -16,11 +21,13 @@ export default function QuestionReview({ question, chosen }: Props) {
       <div className="review__meta">
         <span className="chip chip--accent">{questionNumberLabel(question)}</span>
         {skipped ? (
-          <span className="chip chip--danger">Без ответа</span>
+          <span className="chip chip--danger">{statusLabel ?? 'Без ответа'}</span>
         ) : (
           <span className="chip chip--danger">Ваш ответ: {ANSWER_LETTERS[chosen] ?? chosen + 1}</span>
         )}
       </div>
+
+      {note && <div className="review__note">{note}</div>}
 
       <p className="review__question">{question.text}</p>
 

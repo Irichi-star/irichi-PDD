@@ -10,6 +10,7 @@ const NAV = [
   { to: '/themes', label: 'Темы', end: false },
   { to: '/marathon', label: 'Марафон', end: false },
   { to: '/exam', label: 'Экзамен', end: false },
+  { to: '/blitz', label: 'Блиц', end: false },
   { to: '/mistakes', label: 'Ошибки', end: false },
   { to: '/favorites', label: 'Избранное', end: false },
   { to: '/stats', label: 'Прогресс', end: false },

@@ -1535,3 +1535,154 @@ img {
   gap: 18px;
 }
 
+/* ---------------------------------------------------------------- */
+/* Блиц: «верю — не верю»                                           */
+/* ---------------------------------------------------------------- */
+
+.blitz {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blitz__hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blitz__hud .btn {
+  margin-left: auto;
+}
+
+.blitz__timer {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.blitz__timer-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  transition: width 0.12s linear, background 0.3s ease;
+}
+
+.blitz__timer-fill--ok {
+  background: linear-gradient(90deg, var(--success), var(--accent));
+}
+
+.blitz__timer-fill--warn {
+  background: linear-gradient(90deg, var(--warn), #ffd166);
+}
+
+.blitz__timer-fill--danger {
+  background: linear-gradient(90deg, var(--danger), #ff8a95);
+}
+
+.blitz__claim {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.blitz__claim--right {
+  border-style: solid;
+  border-color: rgba(61, 220, 132, 0.45);
+  background: rgba(61, 220, 132, 0.09);
+}
+
+.blitz__claim--wrong {
+  border-style: solid;
+  border-color: rgba(255, 92, 108, 0.45);
+  background: rgba(255, 92, 108, 0.09);
+}
+
+.blitz__claim-label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blitz__claim-text {
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.blitz__verdicts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn--verdict {
+  min-height: 60px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.btn--true {
+  border-color: rgba(61, 220, 132, 0.42);
+  background: rgba(61, 220, 132, 0.12);
+  color: #c8ffe0;
+}
+
+.btn--true:hover {
+  background: rgba(61, 220, 132, 0.2);
+}
+
+.btn--false {
+  border-color: rgba(255, 92, 108, 0.42);
+  background: rgba(255, 92, 108, 0.12);
+  color: #ffd0d5;
+}
+
+.btn--false:hover {
+  background: rgba(255, 92, 108, 0.2);
+}
+
+.blitz__verdict-key {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.blitz__answer-line {
+  font-weight: 700;
+}
+
+.review__note {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+@media (max-width: 520px) {
+  .btn--verdict {
+    min-height: 54px;
+    font-size: 15.5px;
+  }
+
+  .blitz__claim {
+    padding: 14px;
+  }
+}
+

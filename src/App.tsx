@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import BlitzPage from './pages/BlitzPage';
 import ExamPage from './pages/ExamPage';
 import FavoritesPage from './pages/FavoritesPage';
 import HomePage from './pages/HomePage';
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="themes/:slug" element={<ThemePage />} />
         <Route path="marathon" element={<MarathonPage />} />
         <Route path="exam" element={<ExamPage />} />
+        <Route path="blitz" element={<BlitzPage />} />
         <Route path="mistakes" element={<MistakesPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="stats" element={<StatsPage />} />
